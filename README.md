@@ -16,7 +16,7 @@ Most production agents waste 40–70% of their token budget on:
 ## Install
 
 ```bash
-pip install contextcut
+pip install context-cut
 ```
 
 ## Quickstart (no API key needed)
@@ -51,7 +51,7 @@ contextcut serve
 ## Dashboard
 
 ```bash
-pip install "contextcut[dashboard]"
+pip install "context-cut[dashboard]"
 contextcut serve
 ```
 

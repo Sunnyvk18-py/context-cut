@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "contextcut"
+name = "context-cut"
 version = "0.1.0"
 description = "Agent context budget profiler and auto-optimizer for LLM pipelines"
 readme = "README.md"
