@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  library-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev,dashboard]"
+      - run: ruff check contextcut tests
+      - run: black --check contextcut tests
+      - run: pytest tests/ --cov=contextcut --cov-report=xml -q
+        env:
+          PYTHONPATH: dashboard/backend
+
+  no-api-key-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - run: python examples/no_api_key_example.py
+        env:
+          OPENAI_API_KEY: ""
+          ANTHROPIC_API_KEY: ""
+
+  frontend-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install
+      - run: npm run build
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [library-checks, no-api-key-test, frontend-checks]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build

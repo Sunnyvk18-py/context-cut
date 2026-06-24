@@ -4,6 +4,8 @@ node_modules/
 venv/
 __pycache__/
 *.pyc
+*.egg-info/
+.eggs/
 
 # Environment
 .env
@@ -16,6 +18,8 @@ build/
 .next/
 .cache/
 *.log
+contextcut.db
+*.db
 
 # IDE
 .idea/
